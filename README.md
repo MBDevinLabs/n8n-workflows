@@ -22,6 +22,48 @@ Each workflow is stored in its respective category directory and includes:
   - Usage instructions
   - Example use cases
 
+## Running n8n Locally
+
+### Prerequisites
+
+- [Docker](https://docs.docker.com/get-docker/) and [Docker Compose](https://docs.docker.com/compose/install/) (v2+)
+
+### Quick Start
+
+```bash
+# 1. Copy the example environment file
+cp .env.example .env
+
+# 2. (Optional) Generate a proper encryption key
+#    Replace the value of N8N_ENCRYPTION_KEY in .env with the output of:
+openssl rand -hex 32
+
+# 3. Start n8n and PostgreSQL
+docker compose up -d
+
+# 4. Open the n8n UI
+#    http://localhost:5678
+#    Create your owner account on first launch.
+```
+
+### Importing Workflows
+
+After n8n is running and you have created an account:
+
+1. Create an API key in n8n: **Settings → API → Create API Key**
+2. Run the import script:
+
+```bash
+N8N_API_KEY=your-api-key ./scripts/import-workflows.sh
+```
+
+### Stopping
+
+```bash
+docker compose down          # stop containers (data is preserved in volumes)
+docker compose down -v       # stop and remove all data
+```
+
 ## Usage
 
 1. Choose a workflow from the desired category
